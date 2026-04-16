@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F0F0F" />
+  <title>Personal Command</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app"></main>
+
+  <nav id="tabbar">
+    <button data-view="checkin" class="tab">Check-in</button>
+    <button data-view="dashboard" class="tab">Trends</button>
+    <button data-view="settings" class="tab">Settings</button>
+  </nav>
+
+  <template id="tpl-checkin">
+    <section class="view">
+      <h1 class="h1">Personal Command</h1>
+      <p class="sub" id="checkin-date"></p>
+
+      <div class="card crisis-card">
+        <label class="full">
+          <span class="label">Suicidal ideation, psychosis, loss of grip on reality, or danger to self/others?</span>
+          <select name="crisis" required>
+            <option value="">—</option>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
+        </label>
+      </div>
+
+      <form id="checkin-form" autocomplete="off">
+        <h2 class="h2">Objective Anchors</h2>
+        <div class="card">
+          <label class="full"><span class="label">1. Hours of sleep last night</span>
+            <input type="number" name="sleepHours" step="0.25" min="0" max="24" inputmode="decimal" /></label>
+          <label class="full"><span class="label">2. Minutes to fall asleep</span>
+            <input type="number" name="sleepOnset" step="5" min="0" inputmode="numeric" /></label>
+          <label class="full"><span class="label">3. Medication taken yesterday</span>
+            <select name="meds">
+              <option value="">—</option>
+              <option value="yes">Yes (full)</option>
+              <option value="partial">Partial</option>
+              <option value="no">No (missed)</option>
+            </select></label>
+          <label class="full"><span class="label">4. Caffeine drinks yesterday</span>
+            <input type="number" name="caffeine" step="1" min="0" inputmode="numeric" /></label>
+          <label class="full"><span class="label">5. Alcohol or substances</span>
+            <select name="substances">
+              <option value="">—</option>
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select></label>
+          <label class="full" id="substance-details-wrap" hidden>
+            <span class="label">Details</span>
+            <input type="text" name="substanceDetails" /></label>
+          <label class="full"><span class="label">6. Unplanned spend over $100</span>
+            <select name="unplannedSpend">
+              <option value="">—</option>
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select></label>
+          <label class="full"><span class="label">7. New projects/commitments in last 48h</span>
+            <input type="number" name="newProjects" step="1" min="0" inputmode="numeric" /></label>
+          <label class="full"><span class="label">8. Contact with Michelle today</span>
+            <select name="michelle">
+              <option value="">—</option>
+              <option value="normal">Normal</option>
+              <option value="strained">Strained</option>
+              <option value="avoided">Avoided</option>
+              <option value="none">None yet</option>
+            </select></label>
+        </div>
+
+        <h2 class="h2">Subjective Markers</h2>
+        <div class="card">
+          <label class="full"><span class="label">9. Mood (1–10, 5 = baseline)</span>
+            <input type="range" name="mood" min="1" max="10" step="1" value="5" />
+            <output class="range-out" data-for="mood">5</output></label>
+          <label class="full"><span class="label">10. Energy (1–10)</span>
+            <input type="range" name="energy" min="1" max="10" step="1" value="5" />
+            <output class="range-out" data-for="energy">5</output></label>
+          <label class="full"><span class="label">11. Racing thoughts</span>
+            <select name="racing">
+              <option value="">—</option>
+              <option value="none">None</option>
+              <option value="some">Some</option>
+              <option value="constant">Constant</option>
+            </select></label>
+          <label class="full"><span class="label">12. Irritability spikes today</span>
+            <select name="irritability">
+              <option value="">—</option>
+              <option value="none">None</option>
+              <option value="one">One</option>
+              <option value="multiple">Multiple</option>
+            </select></label>
+          <label class="full"><span class="label">13. Did anything actually feel good today?</span>
+            <select name="anhedonia">
+              <option value="">—</option>
+              <option value="yes">Yes, something felt good</option>
+              <option value="no">No, nothing</option>
+            </select></label>
+          <label class="full"><span class="label">14. Self-breach of standards today</span>
+            <select name="selfBreach">
+              <option value="">—</option>
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select></label>
+        </div>
+
+        <div class="card">
+          <label class="full"><span class="label">What's present today?</span>
+            <textarea name="notes" rows="4" placeholder="Notes (optional but scored)"></textarea></label>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Submit check-in</button>
+        </div>
+      </form>
+    </section>
+  </template>
+
+  <template id="tpl-crisis">
+    <section class="view crisis-view">
+      <div class="crisis-alert">
+        <h1 class="h1">Crisis resources</h1>
+        <p class="sub">Check-in paused. Please use these now.</p>
+        <div class="card">
+          <p><strong>988</strong> — Suicide &amp; Crisis Lifeline (call or text)</p>
+          <p><strong>Prescriber:</strong> Deborah MacKee, Lifestance Dublin<br/>
+            <a href="tel:+16143761430">(614) 376-1430</a></p>
+          <p><strong>911</strong> — if in immediate danger</p>
+        </div>
+        <div class="btn-row">
+          <button id="crisis-ack" class="btn-primary">I've seen this — continue check-in</button>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-result">
+    <section class="view">
+      <h1 class="h1">Check-in complete</h1>
+      <p class="sub" id="result-date"></p>
+      <div class="card score-card">
+        <div class="score-num" id="result-score">0</div>
+        <div class="score-label">governance / 100</div>
+        <div class="score-breakdown" id="result-breakdown"></div>
+      </div>
+      <div class="btn-row">
+        <button id="copy-checkin" class="btn-primary">Copy Check-In for Claude</button>
+        <button id="goto-dashboard" class="btn-secondary">Go to trends</button>
+      </div>
+      <p class="sub" id="copy-confirm" hidden>Copied — paste into Claude</p>
+    </section>
+  </template>
+
+  <template id="tpl-dashboard">
+    <section class="view">
+      <h1 class="h1">Trends</h1>
+      <p class="sub" id="dash-date"></p>
+
+      <div class="card score-card">
+        <div class="score-num" id="today-score">—</div>
+        <div class="score-label" id="today-score-label">today</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card stat-card">
+          <div class="stat-num" id="week-avg">—</div>
+          <div class="stat-label">7-day avg</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num" id="month-avg">—</div>
+          <div class="stat-label">30-day avg</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num" id="current-streak">—</div>
+          <div class="stat-label">streak</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num" id="longest-streak">—</div>
+          <div class="stat-label">longest</div>
+        </div>
+      </div>
+
+      <h2 class="h2">Last 14 days</h2>
+      <div class="card">
+        <div id="trend-grid" class="trend-grid"></div>
+        <div class="legend">
+          <span><i class="dot dot-green"></i>≥80</span>
+          <span><i class="dot dot-yellow"></i>60–79</span>
+          <span><i class="dot dot-orange"></i>40–59</span>
+          <span><i class="dot dot-red"></i>&lt;40</span>
+          <span><i class="dot dot-empty"></i>missed</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="export-week" class="btn-secondary">Export Weekly Summary</button>
+        <button id="export-month" class="btn-secondary">Export Monthly Summary</button>
+      </div>
+      <p class="sub" id="export-confirm" hidden>Copied — paste into Claude</p>
+
+      <div class="btn-row">
+        <button id="new-checkin" class="btn-primary">New check-in</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-settings">
+    <section class="view">
+      <h1 class="h1">Settings</h1>
+      <p class="sub">Baseline calibration and data management.</p>
+
+      <form id="baseline-form">
+        <div class="card">
+          <h2 class="h2">Baseline</h2>
+          <label class="full"><span class="label">Sleep floor (hours)</span>
+            <input type="number" name="sleepFloor" step="0.25" /></label>
+          <label class="full"><span class="label">Sleep ceiling (hours)</span>
+            <input type="number" name="sleepCeiling" step="0.25" /></label>
+          <label class="full"><span class="label">Caffeine ceiling (drinks/day)</span>
+            <input type="number" name="caffeineCeiling" step="1" /></label>
+          <label class="full"><span class="label">Unplanned spend threshold ($)</span>
+            <input type="number" name="spendThreshold" step="1" /></label>
+          <label class="full"><span class="label">Major decision lockout ($)</span>
+            <input type="number" name="decisionThreshold" step="1" /></label>
+          <label class="full"><span class="label">Hypomanic tells</span>
+            <textarea name="hypomaniaTells" rows="2"></textarea></label>
+          <label class="full"><span class="label">Depressive tells</span>
+            <textarea name="depressionTells" rows="2"></textarea></label>
+          <label class="full"><span class="label">Prescriber</span>
+            <input type="text" name="prescriberContact" /></label>
+          <label class="full"><span class="label">Crisis resources</span>
+            <textarea name="crisisResources" rows="2"></textarea></label>
+          <label class="full"><span class="label">Self-breach standards</span>
+            <textarea name="selfBreachStandards" rows="2"></textarea></label>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">Save baseline</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2 class="h2">Notifications</h2>
+        <p class="sub" id="notif-status">Checking permission…</p>
+        <div class="btn-row">
+          <button id="enable-notifs" class="btn-secondary">Enable 9:00 PM reminder</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="h2">Data</h2>
+        <div class="btn-row">
+          <button id="export-all" class="btn-secondary">Export all data (JSON)</button>
+          <button id="import-data" class="btn-secondary">Import</button>
+          <input type="file" id="import-file" accept="application/json" hidden />
+        </div>
+        <div class="btn-row">
+          <button id="reset-data" class="btn-danger">Reset all data</button>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-onboarding">
+    <section class="view">
+      <h1 class="h1">Personal Command</h1>
+      <p class="sub">Baseline calibration — one-time setup. Edit anytime in Settings.</p>
+      <div class="card">
+        <p>Defaults are pre-populated. Review and save to continue.</p>
+      </div>
+    </section>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
